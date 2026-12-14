@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Anh — AI Builder & Software Portfolio</title>
+  <meta name="description" content="Portfolio các sản phẩm Web, Mobile/Android, AI và Hệ thống nhúng của Nguyễn Hoàng Anh — Sinh viên năm cuối ĐH Giao thông Vận tải." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #111111;
+      --muted: #525252;
+      --subtle: #737373;
+      --border: #e5e5e5;
+      --border-strong: #111111;
+      --radius: 10px;
+      --maxw: 920px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ink); text-decoration: none; }
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    /* TOP NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 58px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    header.hero {
+      padding: 56px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      display: block;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 18px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #333333; }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* SECTIONS */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    .sec-note {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    /* FILTER TABS */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* PROJECT CARDS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .card.featured {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card-bullets {
+      margin-left: 16px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #262626;
+    }
+    .card-bullets li { margin-bottom: 4px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #f4f4f5;
+      color: #262626;
+      padding: 2.5px 8px;
+      border-radius: 5px;
+      border: 1px solid #e4e4e7;
+    }
+    .card-links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .card-links a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* WORKFLOW / SKILLS */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      background: var(--surface);
+    }
+    .step-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-text {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .skill-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+    }
+    .skill-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .skill-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 0 46px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .workflow-grid { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 26px; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { padding: 10mm 13mm 9mm; font-size: 11.8px; line-height: 1.45; }
+      .container { padding: 0; max-width: 100%; }
+      nav, .filters { display: none !important; }
+      header.hero { padding: 0 0 14px; }
+      .avatar { width: 82px; height: 82px; }
+      .hero-grid { grid-template-columns: 82px 1fr; gap: 18px; }
+      h1 { font-size: 22px; margin-bottom: 4px; }
+      .subtitle { font-size: 12.2px; margin-bottom: 10px; }
+      .btn { padding: 5px 11px; font-size: 11.5px; }
+      section { padding: 14px 0; }
+      #workflow { break-before: page; padding-top: 4px; }
+      .sec-head { margin-bottom: 10px; }
+      h2 { font-size: 14px; }
+      .projects-grid { gap: 10px; }
+      .card { break-inside: avoid; padding: 12px 14px; }
+      .card-title { font-size: 13.5px; }
+      .card-desc { font-size: 11.5px; margin-bottom: 6px; }
+      .card-bullets { font-size: 11.3px; margin-bottom: 8px; }
+      .tags { margin-bottom: 6px; gap: 4px; }
+      .tag { font-size: 10px; padding: 1.5px 6px; }
+      .workflow-grid { gap: 8px; }
+      .step-box { break-inside: avoid; padding: 10px; }
+      .step-title { font-size: 12px; }
+      .step-text { font-size: 10.8px; }
+      .skills-grid { gap: 8px; }
+      .skill-box { break-inside: avoid; padding: 10px 12px; }
+      .skill-box h3 { font-size: 12px; }
+      .skill-box p { font-size: 11.2px; }
+      footer { padding: 12px 0 0; font-size: 11.2px; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">NGUYỄN HOÀNG ANH</div>
+      <div class="nav-links">
+        <a href="#projects">Sản phẩm</a>
+        <a href="#workflow">Quy trình AI Builder</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-grid">
+        <img class="avatar" src="avatar.png" alt="Nguyễn Hoàng Anh" />
+        <div>
+          <span class="pill">Fresher AI Builder · Web / Mobile / AI · Hà Nội</span>
+          <h1>Nguyễn Hoàng Anh</h1>
+          <p class="subtitle">
+            Sinh viên năm cuối ngành Tin học Điện tử Công nghiệp (ĐH Giao thông Vận tải, GPA 2.9/4.0).
+            Kết hợp nền tảng lập trình (Python, JS/TS, C/C++) với công cụ <strong>AI Coding</strong> để đưa ý tưởng thành sản phẩm Web, Mobile và AI chạy thực tế.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://studywithchom.reus.id.vn/" target="_blank" rel="noopener">Xem sản phẩm Live: StudyWithChom ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/nguyenhoanganhjr2003-coder" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-secondary" href="mailto:nguyenhoanganhjr2003@gmail.com">nguyenhoanganhjr2003@gmail.com</a>
+            <a class="btn btn-secondary" href="tel:0987954572">0987 954 572</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="sec-head">
+        <h2>Sản phẩm &amp; Dự án tiêu biểu</h2>
+        <span class="sec-note">Các sản phẩm đã tự xây dựng, kiểm thử và triển khai thực tế</span>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tất cả (4)</button>
+        <button class="filter-btn" data-filter="web">Web App &amp; AI Builder</button>
+        <button class="filter-btn" data-filter="mobile">Android / Mobile</button>
+        <button class="filter-btn" data-filter="ai">AI / Machine Learning</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- FEATURED: StudyWithChom -->
+        <article class="card featured" data-cat="web">
+          <div>
+            <div class="card-top">
+              <div class="card-title">01. StudyWithChom — Nền tảng Web Học Tiếng Hàn Trực Tuyến</div>
+              <div class="card-date">09/2026 – Đến nay</div>
+            </div>
+            <p class="card-desc">
+              Sản phẩm xây dựng trọn quy trình bằng AI Coding từ ý tưởng, giao diện đến cơ sở dữ liệu và triển khai online phục vụ lớp học thật (Giáo viên – Học sinh).
+            </p>
+            <ul class="card-bullets">
+              <li>Thư viện học liệu gồm <strong>10 giáo trình Seoul (102 bài, gần 5.000 từ vựng)</strong> cùng 6 chế độ học tương tác: Flashcard, phát âm, trắc nghiệm, luyện viết, ngữ pháp và game 60 giây.</li>
+              <li>Đầy đủ luồng quản lý lớp học: tạo lớp theo mã tham gia, giao &amp; chấm bài tập đa định dạng (<strong>ảnh, PDF, DOCX, ghi âm trực tiếp</strong>), phân quyền và lưu trữ tệp riêng tư.</li>
+              <li>Tích hợp bộ kiểm thử tự động kiểm tra mã nguồn và phân quyền dữ liệu trước mỗi lần phát hành lên Cloudflare.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">AI Coding Workflow</span>
+              <span class="tag">HTML / CSS / JavaScript</span>
+              <span class="tag">Supabase (PostgreSQL &amp; Storage)</span>
+              <span class="tag">Cloudflare Pages</span>
+              <span class="tag">Automated Tests</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://studywithchom.reus.id.vn/" target="_blank" rel="noopener">Mở Website Live (studywithchom.reus.id.vn) ↗</a>
+          </div>
+        </article>
+
+        <!-- Android Wearable & Fire Alarm Mobile -->
+        <article class="card" data-cat="mobile">
+          <div>
+            <div class="card-top">
+              <div class="card-title">02. Ứng dụng Android Theo dõi Sức khỏe &amp; App Cảnh báo Cháy</div>
+              <div class="card-date">12/2024 – 11/2026</div>
+            </div>
+            <p class="card-desc">
+              Các dự án thực hành kết nối thiết bị phần cứng (ESP32) với ứng dụng Android/Mobile theo thời gian thực.
+            </p>
+            <ul class="card-bullets">
+              <li><strong>App Android đo bước chân:</strong> hiển thị số bước, quãng đường, calories từ cảm biến MPU6050 và lưu lịch sử hoạt động.</li>
+              <li><strong>App giám sát báo cháy:</strong> nhận cảnh báo khói/nhiệt/lửa tức thời và điều khiển mở cửa thoát hiểm tự động.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Android App</span>
+              <span class="tag">Mobile UI</span>
+              <span class="tag">ESP32 (C/C++)</span>
+              <span class="tag">Realtime API</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- JetRacer AI -->
+        <article class="card" data-cat="ai">
+          <div>
+            <div class="card-top">
+              <div class="card-title">03. Mô hình AI Xe tự hành Thời gian thực (NVIDIA Jetson Nano)</div>
+              <div class="card-date">08/2026 – 11/2026</div>
+            </div>
+            <p class="card-desc">
+              Huấn luyện và tối ưu mô hình Computer Vision chạy trực tiếp trên máy tính nhúng Linux.
+            </p>
+            <ul class="card-bullets">
+              <li>Thu thập dữ liệu ảnh, gán nhãn và huấn luyện mô hình PyTorch nhận diện đường đi cho xe tự hành.</li>
+              <li>Tối ưu tốc độ chạy mô hình để giảm độ trễ xử lý và viết script kiểm thử tự động các kịch bản chạy an toàn.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Linux</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SVM Classifier -->
+        <article class="card" style="grid-column: 1 / -1;" data-cat="ai">
+          <div>
+            <div class="card-top">
+              <div class="card-title">04. Nhận dạng Chữ cái &amp; Chữ số Viết tay (Machine Learning)</div>
+              <div class="card-date">10/2026 – 11/2026</div>
+            </div>
+            <p class="card-desc">
+              Hệ thống phân loại ảnh ký tự viết tay (A–Z, 0–9) bằng Python và Scikit-learn.
+            </p>
+            <ul class="card-bullets">
+              <li>So sánh tự động nhiều cấu hình mô hình, đạt <strong>độ chính xác 99,4%</strong> trên tập ảnh kiểm tra chữ số.</li>
+              <li>Thống kê và phân tích các trường hợp nhận diện sai để cải thiện chất lượng mô hình.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn (SVM)</span>
+              <span class="tag">NumPy</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="sec-head">
+        <h2>Quy trình phát triển sản phẩm cùng AI</h2>
+        <span class="sec-note">Từ ý tưởng đến sản phẩm chạy thật</span>
+      </div>
+      <div class="workflow-grid">
+        <div class="step-box">
+          <div class="step-num">01 / PHÂN TÍCH</div>
+          <div class="step-title">Ý tưởng &amp; Luồng người dùng</div>
+          <p class="step-text">Xác định rõ bài toán thật, đối tượng sử dụng và chia nhỏ thành các tính năng lõi dễ kiểm chứng.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">02 / XÂY DỰNG</div>
+          <div class="step-title">AI Coding + Tư duy kỹ thuật</div>
+          <p class="step-text">Dùng AI hỗ trợ tạo nhanh UI, logic và API; trực tiếp đọc hiểu code, chỉnh sửa cấu trúc và tối ưu trải nghiệm.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">03 / KIỂM THỬ</div>
+          <div class="step-title">Debug &amp; Test tự động</div>
+          <p class="step-text">Kết hợp AI phân tích log lỗi, viết script kiểm tra luồng dữ liệu, phân quyền và các tình huống ngoại lệ.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">04 / TRIỂN KHAI</div>
+          <div class="step-title">Đưa lên Cloud &amp; Cải tiến</div>
+          <p class="step-text">Triển khai sản phẩm thật (Cloudflare, Supabase), theo dõi phản hồi người dùng và nâng cấp liên tục.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <h2>Kỹ năng &amp; Học vấn</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>AI Coding &amp; Phát triển Sản phẩm</h3>
+          <p>Sử dụng thành thạo công cụ AI Coding hỗ trợ thiết kế, lập trình, debug và đóng gói sản phẩm Web/Mobile hoàn chỉnh.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Ngôn ngữ &amp; Nền tảng</h3>
+          <p>Python, C/C++, JavaScript, HTML/CSS, SQL; kiến thức cơ bản phát triển ứng dụng Android và Linux.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Backend, Dữ liệu &amp; Cloud</h3>
+          <p>REST API, JSON, Supabase (PostgreSQL, Auth, Storage), Cloudflare Pages/Workers và quản lý mã nguồn Git/GitHub.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Học vấn &amp; Thành tích Đại học</h3>
+          <p>ĐH Giao thông Vận tải (2022–2027, GPA 2.9/4.0). Học bổng Tập đoàn LS (Hàn Quốc) &amp; Chương trình Tình nguyện Quốc tế LSIT (1/12 sinh viên).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div><strong>Nguyễn Hoàng Anh</strong> — Hà Nội · Sẵn sàng làm việc Full-time</div>
+      <div>
+        <a href="https://github.com/nguyenhoanganhjr2003-coder" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:nguyenhoanganhjr2003@gmail.com">nguyenhoanganhjr2003@gmail.com</a> ·
+        <a href="tel:0987954572">0987 954 572</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
